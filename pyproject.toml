@@ -1,0 +1,18 @@
+[project]
+name = "project-at2-25510658-api"
+version = "1.0.0"
+description = "Machine learning API for predicting future Climate Comfort Index and Weather Hazard Category for Sydney, NSW, Australia."
+readme = "README.md"
+authors = [
+    { name = "Ezgi K.", email = "ezgikemerr@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]==0.139.0",
+    "joblib==1.5.3",
+    "pandas==2.2.2",
+    "scikit-learn==1.6.1",
+    "uvicorn==0.50.0",
+]
+
+
