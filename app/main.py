@@ -512,9 +512,9 @@ def model_metadata():
                 WHC_FEATURES
             ),
             "performance_metrics": {
-                "macro_f1": 0.2800,
-                "balanced_accuracy": 0.2803,
-                "accuracy": 0.5143
+                "macro_f1": 0.2793,
+                "balanced_accuracy": 0.2796,
+                "accuracy": 0.5125
             }
         }
     ]
