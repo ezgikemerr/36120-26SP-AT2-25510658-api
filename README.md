@@ -542,10 +542,10 @@ Once deployed, the production API and interactive documentation will be availabl
 
 ```text
 Live API:
-<RENDER-URL>
+https://ekalp-weather-intelligence-api.onrender.com
 
 Swagger Documentation:
-<RENDER-URL>/docs
+https://ekalp-weather-intelligence-api.onrender.com/docs
 ```
 
 The Render URL should be added here after the final deployment has been completed and tested.
@@ -563,57 +563,22 @@ The deployed service should provide access to:
 The production deployment should be tested after deployment to confirm that the trained models load correctly and all prediction endpoints return successful responses.
 
 ---
+## API Access
 
-# Relationship to the Experiment Repository
+| Service | URL |
+|---|---|
+| Live API | `https://ekalp-weather-intelligence-api.onrender.com` |
+| Swagger Documentation | `https://ekalp-weather-intelligence-api.onrender.com/docs` |
+| Health Check | `https://ekalp-weather-intelligence-api.onrender.com/health` |
+| Model Metadata | `https://ekalp-weather-intelligence-api.onrender.com/model-metadata` |
+| CCI Prediction | `https://ekalp-weather-intelligence-api.onrender.com/predict/index/comfort_climate` |
+| WHC Prediction | `https://ekalp-weather-intelligence-api.onrender.com/predict/category/weather_hazard` |
+| Local FastAPI | `http://127.0.0.1:8000` |
+| Local Swagger Documentation | `http://127.0.0.1:8000/docs` |
+| Docker API | `http://localhost:8000` |
+| Docker Swagger Documentation | `http://localhost:8000/docs` |
 
-The machine learning experimentation and deployment components are maintained separately.
-
-## Experiment Repository
-
-The experiment repository contains:
-
-- Weather data acquisition
-- Exploratory data analysis
-- Data preparation
-- Feature engineering
-- Target construction
-- Chronological data splitting
-- Random Forest experiments
-- Hyperparameter comparison
-- Dummy baseline comparison
-- Model evaluation
-- Model interpretation
-- Final trained model generation
-
-## API Repository
-
-This repository contains:
-
-- FastAPI application
-- Saved trained models
-- Open-Meteo weather retrieval for inference
-- Production feature preparation
-- CCI prediction endpoints
-- WHC prediction endpoint
-- Model metadata
-- Docker configuration
-- Deployment configuration and instructions
-
-Separating experimentation from deployment keeps model development independent from the production inference layer.
 
 ---
 
-# Limitations
-
-The API inherits the limitations identified during machine learning experimentation.
-
-For the CCI regression models, prediction error increases as the forecasting horizon becomes longer.
-
-For the WHC classification model, severe class imbalance remains an important limitation. High Risk and Extreme Risk observations are rare in the historical modelling data, resulting in weaker performance for these classes.
-
-Weather Hazard predictions should therefore not be used as the sole basis for critical safety or operational decisions.
-
-Instead, WHC predictions may be used as a **decision-support tool alongside additional weather information and monitoring**.
-
----
 
